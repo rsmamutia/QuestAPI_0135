@@ -12,5 +12,8 @@ interface ServiceApiSiswa {
     @GET("bacatenan.php")
     suspend fun getSiswa(): List<DataSiswa>
 
+    @POST("insertTM.php")
+    suspend fun postSiswa(@Body dataSiswa: DataSiswa): retrofit2.Response<Void>
+
 
 }
