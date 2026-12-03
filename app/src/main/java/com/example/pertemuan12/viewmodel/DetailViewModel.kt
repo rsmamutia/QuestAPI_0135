@@ -41,6 +41,11 @@ class DetailViewModel(
                 StatusUIDetail.Success(
                     satuSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
                 )
+            } catch (e: IOException) {
+                StatusUIDetail.Error
+            } catch (e: HttpException) {
+                StatusUIDetail.Error
             }
+        }
     }
 }
