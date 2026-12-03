@@ -1,5 +1,7 @@
 package com.example.pertemuan12.uicontroller.route
 
+import com.example.pertemuan12.R
+
 object DestinasiEdit : DestinasiNavigasi {
     override val route = "item_edit"
 
@@ -7,5 +9,5 @@ object DestinasiEdit : DestinasiNavigasi {
 
     const val itemIdArg = "idSiswa"
 
-
+    val routeWithArgs = "$route/{$itemIdArg}"
 }
