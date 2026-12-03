@@ -1,5 +1,6 @@
 package com.example.pertemuan12.viewmodel
 
+import android.annotation.SuppressLint
 import android.net.http.HttpException
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -11,6 +12,7 @@ import com.example.pertemuan12.modeldata.DataSiswa
 import com.example.pertemuan12.repositori.RepositoryDataSiswa
 import com.example.pertemuan12.uicontroller.route.DestinasiDetail
 import kotlinx.coroutines.launch
+import okhttp3.Response
 import okio.IOException
 
 sealed interface StatusUIDetail {
@@ -47,5 +49,12 @@ class DetailViewModel(
                 StatusUIDetail.Error
             }
         }
+    }
+
+    @SuppressLint("SuspiciousIndentation")
+    suspend fun hapusSatuSiswa() {
+        val resp: Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
+
+
     }
 }
