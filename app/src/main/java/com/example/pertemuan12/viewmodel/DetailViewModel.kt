@@ -1,5 +1,6 @@
 package com.example.pertemuan12.viewmodel
 
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import com.example.pertemuan12.modeldata.DataSiswa
@@ -20,6 +21,8 @@ class DetailViewModel(
     private val idSiswa: Int =
         checkNotNull(savedStateHandle[DestinasiDetail.itemIdArg])
 
+    var statusUIDetail: StatusUIDetail by mutableStateOf(StatusUIDetail.Loading)
+        private set
 
-    }
+
 }
